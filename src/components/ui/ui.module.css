@@ -74,17 +74,17 @@
   outline-offset: 3px;
 }
 
-/* Secondary — hairline outline */
+/* Secondary — crisp white/surface outline */
 .btn--secondary {
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   border-color: var(--rule-strong);
-  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-1);
 }
 
 .btn--secondary:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: var(--surface-sunken);
+  border-color: var(--ink-faint);
 }
 
 /* Ghost */
@@ -94,7 +94,7 @@
 }
 
 .btn--ghost:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--accent-wash);
   color: var(--ink);
 }
 
@@ -129,14 +129,14 @@
 
 .chip--neutral {
   color: var(--ink-muted);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-sunken);
   border-color: var(--rule);
 }
 
 .chip--accent {
-  color: var(--accent-light);
+  color: var(--accent);
   background: var(--accent-wash);
-  border-color: var(--rule-strong);
+  border-color: rgba(30, 107, 232, 0.2);
 }
 
 .chip--positive {
@@ -199,11 +199,11 @@
 
 .input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--rule-strong);
+  border: 1.5px solid var(--rule-strong);
   border-radius: var(--radius-sm);
-  padding: 0.72rem 0.95rem;
+  padding: 0.75rem 0.95rem;
   font-size: var(--text-base);
   transition:
     border-color var(--t-fast) var(--ease-out),
@@ -216,15 +216,15 @@
 }
 
 .input:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--ink-faint);
+  background: var(--surface);
 }
 
 .input:focus {
   outline: none;
   border-color: var(--accent);
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 0 3px var(--accent-wash), 0 0 0 1px var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-wash);
 }
 
 .input--invalid {
@@ -281,7 +281,7 @@ select.input {
 }
 
 .tab[aria-selected='true'] {
-  color: var(--accent-light, var(--ink));
+  color: var(--accent);
   border-bottom-color: var(--accent);
 }
 
@@ -302,7 +302,7 @@ select.input {
 
 .copy:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--accent-wash);
 }
 
 .copy--done {
@@ -324,7 +324,7 @@ select.input {
   width: 48px;
   height: 48px;
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-sunken);
   border: 1px solid var(--rule);
   color: var(--ink-faint);
 }
@@ -442,7 +442,7 @@ select.input {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-sunken);
   font-size: var(--text-sm);
   color: var(--ink-muted);
   line-height: var(--leading-normal);

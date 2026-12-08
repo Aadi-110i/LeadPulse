@@ -9,7 +9,6 @@ import Capabilities from './sections/Capabilities';
 import ApiSection from './sections/ApiSection';
 import Testimonials from './sections/Testimonials';
 import Integrations from './sections/Integrations';
-import Pricing from './sections/Pricing';
 import DocsPreview from './sections/DocsPreview';
 import Faq from './sections/Faq';
 import CtaBanner from './sections/CtaBanner';
@@ -20,7 +19,6 @@ const NAV_ITEMS = [
   { href: '#how-it-works', label: 'How it works' },
   { href: '#features', label: 'Features' },
   { href: '#api', label: 'API' },
-  { href: '#pricing', label: 'Pricing' },
   { href: '#docs', label: 'Docs' },
 ];
 
@@ -33,7 +31,7 @@ export default function Landing() {
         <div className={styles.navInner}>
           <Link to="/" className={styles.brand}>
             <span className={styles.brandMark} aria-hidden="true">
-              <span />
+              <span /><span /><span /><span /><span /><span />
             </span>
             <span className={styles.brandName}>
               Lead<em>Pulse</em>
@@ -78,7 +76,6 @@ export default function Landing() {
           <ApiSection />
           <Testimonials />
           <Integrations />
-          <Pricing />
           <DocsPreview />
           <Faq />
         </div>

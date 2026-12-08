@@ -1,50 +1,50 @@
 /* ============================================================================
-   LeadPulse - design tokens
+   LeadPulse – design tokens v3  (LIGHT theme)
    ----------------------------------------------------------------------------
    Two surfaces:
-     [data-surface="marketing"]  Cinematic - graphite black, platinum accent
-     [data-surface="app"]        Console  - charcoal panel, amber accent
+     [data-surface="marketing"]  Luminous – soft blue-sky with cobalt accent
+     [data-surface="app"]        Console  – crisp white panel, cobalt accent
 
-   Every component styles itself from these variables.
+   Every component reads from these variables.
    ========================================================================== */
 
 :root {
   /* --- Type families ---------------------------------------------------- */
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans:    "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* --- Type scale ------------------------------------------------------- */
-  --text-2xs: 0.6875rem;
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
-  --text-md: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.3125rem;
-  --text-2xl: clamp(1.6rem, 2.6vw, 2.125rem);
-  --text-3xl: clamp(2rem, 3.4vw, 2.75rem);
-  --text-display: clamp(2.8rem, 5.8vw, 4.75rem);
+  --text-2xs:      0.6875rem;
+  --text-xs:       0.75rem;
+  --text-sm:       0.8125rem;
+  --text-base:     0.9375rem;
+  --text-md:       1rem;
+  --text-lg:       1.125rem;
+  --text-xl:       1.3125rem;
+  --text-2xl:      clamp(1.6rem,  2.6vw, 2.125rem);
+  --text-3xl:      clamp(2rem,    3.4vw, 2.75rem);
+  --text-display:  clamp(3rem,    6.5vw, 5.25rem);
   --text-display-sm: clamp(2.1rem, 4.2vw, 3.25rem);
 
-  --leading-tight: 1.04;
-  --leading-snug: 1.2;
-  --leading-normal: 1.5;
+  --leading-tight:   1.04;
+  --leading-snug:    1.18;
+  --leading-normal:  1.5;
   --leading-relaxed: 1.65;
 
-  --tracking-display: -0.04em;
-  --tracking-tight: -0.02em;
-  --tracking-normal: 0;
-  --tracking-label: 0.08em;
+  --tracking-display: -0.025em;
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0;
+  --tracking-label:    0.07em;
 
   /* --- Spacing scale ---------------------------------------------------- */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
@@ -52,131 +52,122 @@
   --space-24: 6rem;
 
   /* --- Geometry --------------------------------------------------------- */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-xs:   6px;
+  --radius-sm:  10px;
+  --radius:     14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
   --radius-pill: 999px;
+
+  /* --- Motion ----------------------------------------------------------- */
+  --t-fast:  120ms;
+  --t-mid:   240ms;
+  --t-slow:  400ms;
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
 
   /* --- Layout ----------------------------------------------------------- */
   --shell-max: 1280px;
   --measure: 68ch;
-  --header-height: 72px;
-
-  /* --- Motion ----------------------------------------------------------- */
-  --ease-out: cubic-bezier(0.16, 0.84, 0.44, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --t-fast: 150ms;
-  --t-mid: 240ms;
-  --t-slow: 440ms;
+  --header-height: 60px;
+  --content-width: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
 
   /* --- Shared semantic status ------------------------------------------- */
-  --positive: #22c55e;
-  --caution: #f59e0b;
-  --negative: #ef4444;
+  --positive: #16a34a;
+  --caution: #d97706;
+  --negative: #dc2626;
 }
 
 /* ==========================================================================
-   Marketing surface - "Cinematic"
-   Graphite black with photographic depth. Platinum is the only bright value;
-   a single warm signal tone marks live state. No saturated colour anywhere
-   else, so photography and type carry the page.
+   Marketing surface – "Luminous"
+   Soft sky-blue background, deep navy text, cobalt blue accent.
    ========================================================================== */
 [data-surface="marketing"] {
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans:    "DM Sans", system-ui, -apple-system, sans-serif;
 
-  --ground: #06070a;
-  --surface: #0b0d11;
-  --surface-raised: #101318;
-  --surface-sunken: #040507;
-  --surface-inset: #080a0e;
+  --ground:          #edf1fb;
+  --surface:         #ffffff;
+  --surface-raised:  #ffffff;
+  --surface-sunken:  #f4f7fe;
+  --surface-inset:   #eef2fc;
 
-  --rule: rgba(255, 255, 255, 0.07);
-  --rule-soft: rgba(255, 255, 255, 0.035);
-  --rule-strong: rgba(255, 255, 255, 0.13);
+  --rule:            rgba(10, 22, 60, 0.08);
+  --rule-soft:       rgba(10, 22, 60, 0.05);
+  --rule-strong:     rgba(10, 22, 60, 0.14);
 
-  --ink: #f2f3f5;
-  --ink-muted: #969aa3;
-  --ink-faint: #585c64;
-  --ink-inverse: #06070a;
+  --ink:             #0a1628;
+  --ink-muted:       #4a5676;
+  --ink-faint:       #6b7a99;
+  --ink-inverse:     #ffffff;
 
-  /* Platinum - the single bright value in the system */
-  --accent: #f2f3f5;
-  --accent-strong: #ffffff;
-  --accent-light: #ffffff;
-  --accent-wash: rgba(255, 255, 255, 0.08);
-  --accent-glow: rgba(255, 255, 255, 0.16);
-  --accent-ink: #06070a;
+  /* Cobalt blue */
+  --accent:          #1E6BE8;
+  --accent-strong:   #1558c8;
+  --accent-light:    #4A8EF0;
+  --accent-wash:     rgba(30, 107, 232, 0.09);
+  --accent-glow:     rgba(30, 107, 232, 0.22);
+  --accent-ink:      #ffffff;
 
-  /* Cold steel - secondary emphasis, links and inline marks */
-  --highlight: #b6c1d0;
-  --highlight-wash: rgba(182, 193, 208, 0.1);
+  --highlight:       #1E6BE8;
+  --highlight-wash:  rgba(30, 107, 232, 0.09);
+  --signal:          #16a34a;
+  --signal-wash:     rgba(22, 163, 74, 0.1);
 
-  /* Warm signal - live state and the brand mark only */
-  --signal: #d9773f;
-  --signal-wash: rgba(217, 119, 63, 0.12);
+  --positive:        #16a34a;
+  --positive-wash:   rgba(22, 163, 74, 0.1);
+  --caution:         #d97706;
+  --caution-wash:    rgba(217, 119, 6, 0.1);
+  --negative:        #dc2626;
+  --negative-wash:   rgba(220, 38, 38, 0.08);
 
-  --positive: #4ade80;
-  --positive-wash: rgba(74, 222, 128, 0.1);
-  --caution: #eab308;
-  --caution-wash: rgba(234, 179, 8, 0.1);
-  --negative: #f87171;
-  --negative-wash: rgba(248, 113, 113, 0.1);
-
-  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.55);
-  --shadow-2: 0 8px 32px -8px rgba(0, 0, 0, 0.75);
-  --shadow-3: 0 24px 60px -16px rgba(0, 0, 0, 0.9);
-  --shadow-glow: 0 0 40px -8px var(--accent-glow);
-
-  /* Photographic scrims */
-  --scrim-top: linear-gradient(180deg, rgba(6, 7, 10, 0.92) 0%, rgba(6, 7, 10, 0) 45%);
-  --scrim-bottom: linear-gradient(0deg, rgba(6, 7, 10, 0.96) 0%, rgba(6, 7, 10, 0) 62%);
+  --shadow-1: 0 2px 8px  rgba(10, 22, 60, 0.07);
+  --shadow-2: 0 8px 32px rgba(10, 22, 60, 0.11);
+  --shadow-3: 0 24px 64px rgba(10, 22, 60, 0.15);
+  --shadow-glow: 0 4px 32px -4px var(--accent-glow);
 }
 
 /* ==========================================================================
-   App surface - "Console"
-   Graphite instrument panel. Amber accent where brass was.
+   App surface – "Console"
+   Clean white dashboard. Cobalt accent consistent with marketing.
    ========================================================================== */
 [data-surface="app"] {
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans:    "DM Sans", system-ui, -apple-system, sans-serif;
 
-  --ground: #0e1013;
-  --surface: #161b22;
-  --surface-raised: #1c2230;
-  --surface-sunken: #0a0c0f;
-  --surface-inset: #121520;
+  --ground:          #f4f6fb;
+  --surface:         #ffffff;
+  --surface-raised:  #ffffff;
+  --surface-sunken:  #edf0f8;
+  --surface-inset:   #f0f3fa;
 
-  --rule: rgba(255, 255, 255, 0.07);
-  --rule-soft: rgba(255, 255, 255, 0.04);
-  --rule-strong: rgba(255, 255, 255, 0.12);
+  --rule:            rgba(10, 22, 60, 0.09);
+  --rule-soft:       rgba(10, 22, 60, 0.05);
+  --rule-strong:     rgba(10, 22, 60, 0.15);
 
-  --ink: #e6eaf5;
-  --ink-muted: #8899b4;
-  --ink-faint: #57647e;
-  --ink-inverse: #0e1013;
+  --ink:             #0a1628;
+  --ink-muted:       #4a5676;
+  --ink-faint:       #6b7a99;
+  --ink-inverse:     #ffffff;
 
-  --accent: #f59e0b;
-  --accent-strong: #d97706;
-  --accent-light: #fbbf24;
-  --accent-wash: rgba(245, 158, 11, 0.12);
-  --accent-glow: rgba(245, 158, 11, 0.2);
-  --accent-ink: #0e1013;
+  --accent:          #1E6BE8;
+  --accent-strong:   #1558c8;
+  --accent-light:    #4A8EF0;
+  --accent-wash:     rgba(30, 107, 232, 0.09);
+  --accent-glow:     rgba(30, 107, 232, 0.22);
+  --accent-ink:      #ffffff;
 
-  --signal: #f59e0b;
-  --signal-wash: rgba(245, 158, 11, 0.12);
+  --positive:        #16a34a;
+  --positive-wash:   rgba(22, 163, 74, 0.1);
+  --caution:         #d97706;
+  --caution-wash:    rgba(217, 119, 6, 0.1);
+  --negative:        #dc2626;
+  --negative-wash:   rgba(220, 38, 38, 0.08);
 
-  --positive: #22c55e;
-  --positive-wash: rgba(34, 197, 94, 0.12);
-  --caution: #f59e0b;
-  --caution-wash: rgba(245, 158, 11, 0.12);
-  --negative: #ef4444;
-  --negative-wash: rgba(239, 68, 68, 0.1);
-
-  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.6);
-  --shadow-2: 0 8px 32px -8px rgba(0, 0, 0, 0.9);
-  --shadow-3: 0 24px 60px -16px rgba(0, 0, 0, 0.95);
-  --shadow-glow: 0 0 40px -8px var(--accent-glow);
+  --shadow-1: 0 1px 4px  rgba(10, 22, 60, 0.07);
+  --shadow-2: 0 6px 24px rgba(10, 22, 60, 0.1);
+  --shadow-3: 0 20px 56px rgba(10, 22, 60, 0.13);
+  --shadow-glow: 0 4px 32px -4px var(--accent-glow);
 }

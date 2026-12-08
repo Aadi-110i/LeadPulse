@@ -8,7 +8,6 @@ const COLUMNS = [
     links: [
       { label: 'How it works', href: '#how-it-works' },
       { label: 'Features', href: '#features' },
-      { label: 'Pricing', href: '#pricing' },
       { label: 'Dashboard', to: '/app' },
     ],
   },
@@ -45,7 +44,7 @@ export default function SiteFooter() {
         <div className={styles.footerBrand}>
           <Link to="/" className={styles.brand}>
             <span className={styles.brandMark} aria-hidden="true">
-              <span />
+              <span /><span /><span /><span /><span /><span />
             </span>
             <span className={styles.brandName}>
               Lead<em>Pulse</em>
