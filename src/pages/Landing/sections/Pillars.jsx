@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { GitBranch, MessageSquare, PhoneCall } from 'lucide-react';
-import PipelineCanvas from './PipelineCanvas';
 import styles from '../Landing.module.css';
 
 const PILLARS = [
@@ -43,22 +42,6 @@ export default function Pillars() {
         <h2 className={styles.sectionTitle}>
           Every call arrives with context, a summary and a next step.
         </h2>
-      </div>
-
-      {/* Interactive Three.js 3D Pipeline Stage */}
-      <div className={styles.pipelineStageWrap}>
-        <div className={styles.pipelineStageTop}>
-          <span className={styles.pipelineStageBadge}>
-            Interactive 3D Pipeline · Hover or select a stage below
-          </span>
-          <div className={styles.pipelineStageDots} aria-hidden="true">
-            <span className={styles.stageDotBlue}>01 Capture</span>
-            <span className={styles.stageDotNavy}>02 Flow</span>
-            <span className={styles.stageDotGreen}>03 Reply</span>
-          </div>
-        </div>
-
-        <PipelineCanvas activeStage={activeId} className={styles.pipelineCanvas} />
       </div>
 
       {/* Interactive 3-Stage Cards */}

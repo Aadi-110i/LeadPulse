@@ -1299,6 +1299,210 @@
 /* --------------------------------------------------------------------------
    Integrations
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   Animated Beam Integration Hub
+   -------------------------------------------------------------------------- */
+.beamStage {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  background:
+    radial-gradient(ellipse 75% 65% at 15% 25%, rgba(30, 107, 232, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 65% at 85% 75%, rgba(22, 163, 74, 0.08) 0%, transparent 60%),
+    rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-bottom: var(--space-8);
+  overflow: hidden;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.beamGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.beamCol {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.beamNode {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1.5px solid var(--rule);
+  box-shadow: var(--shadow-1);
+  text-align: left;
+  transition:
+    transform var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-mid) var(--ease-out);
+}
+
+.beamNode:hover,
+.beamNode[data-active] {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash), var(--shadow-2);
+}
+
+.beamIcon,
+.beamIconGreen {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.beamIcon {
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+.beamIconGreen {
+  background: var(--positive-wash);
+  color: var(--positive);
+}
+
+.beamText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.beamText strong {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.beamText span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.beamCenter {
+  display: grid;
+  place-items: center;
+}
+
+.beamHub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(30, 107, 232, 0.28);
+  box-shadow:
+    0 0 0 8px rgba(30, 107, 232, 0.06),
+    var(--shadow-3);
+  transition:
+    transform var(--t-mid) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-mid) var(--ease-out);
+}
+
+.beamHub:hover,
+.beamHub[data-active] {
+  transform: scale(1.04);
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 12px rgba(30, 107, 232, 0.1),
+    var(--shadow-3);
+}
+
+.beamHubMark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 22px;
+}
+
+.beamHubMark span {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.beamHubMark span:nth-child(1) { height: 9px; opacity: 0.55; }
+.beamHubMark span:nth-child(2) { height: 17px; }
+.beamHubMark span:nth-child(3) { height: 13px; opacity: 0.8; }
+.beamHubMark span:nth-child(4) { height: 22px; }
+.beamHubMark span:nth-child(5) { height: 11px; opacity: 0.7; }
+.beamHubMark span:nth-child(6) { height: 8px; opacity: 0.5; }
+
+.beamHubTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.beamHubSub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.beamStatusBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin: 0 auto;
+  max-width: 100%;
+  box-shadow: var(--shadow-1);
+}
+
+.beamStatusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--positive);
+  flex: none;
+}
+
+@media (max-width: 780px) {
+  .beamGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .beamHub {
+    width: 124px;
+    height: 124px;
+  }
+}
+
 .integrationGrid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
