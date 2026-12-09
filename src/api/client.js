@@ -1,5 +1,10 @@
 const TOKEN_KEY = 'leadpulse.token';
 
+const API_BASE = (
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.PROD ? 'https://leadpulse-api-nqwu.onrender.com' : '')
+).replace(/\/$/, '');
+
 let authToken = readStoredToken();
 
 function readStoredToken() {
@@ -39,9 +44,10 @@ export class ApiError extends Error {
  */
 export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
   let response;
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
 
   try {
-    response = await fetch(path, {
+    response = await fetch(url, {
       method,
       signal,
       headers: {
