@@ -31,6 +31,14 @@ app.use(
 
 let queue = null;
 
+app.get('/', (req, res) => {
+  res.json({
+    service: 'leadpulse-api',
+    status: 'ok',
+    health: '/api/health',
+  });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/leads', leadsRoutes);
 app.use('/api/calls', callsRoutes);

@@ -3,8 +3,15 @@ import env from '../config/env.js';
 
 const { Pool } = pg;
 
+const useSsl =
+  env.isProd &&
+  !env.databaseUrl.includes('127.0.0.1') &&
+  !env.databaseUrl.includes('localhost') &&
+  !env.databaseUrl.includes('sslmode=disable');
+
 export const pool = new Pool({
   connectionString: env.databaseUrl,
+  ssl: useSsl ? { rejectUnauthorized: false } : undefined,
   max: 10,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 5_000,
